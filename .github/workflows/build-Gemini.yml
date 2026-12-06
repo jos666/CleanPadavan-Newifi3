@@ -151,6 +151,12 @@ jobs:
         sed -i 's/CONFIG_FIRMWARE_WIFI5_DRIVER=.*$/CONFIG_FIRMWARE_WIFI5_DRIVER=3.0/g' .config
         sed -i '/CONFIG_FIRMWARE_INCLUDE_WIFI_KVR/d' .config
         echo "CONFIG_FIRMWARE_INCLUDE_WIFI_KVR=y" >> .config
+        echo "CONFIG_MT7603E_DOT11K_RRM_SUPPORT=y" >> .config
+        echo "CONFIG_MT7603E_WNM_SUPPORT=y" >> .config
+        echo "CONFIG_MT7603E_DOT11R_FT_SUPPORT=y" >> .config
+        # 5G（MT7612）：只有 11k、11r，11v 要另外移植驅動功能
+        echo "CONFIG_RT_DOT11K_RRM=y" >> .config
+        echo "CONFIG_RT_DOT11R_FT=y" >> .config
 
     # --- 4.4 内核配置逻辑 ---
     - name: (Kernel 4.4) Configure Target
